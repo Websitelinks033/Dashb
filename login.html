@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COZMOH PIXEL — Log in</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column
+    }
+
+    .login-header {
+      padding: 16px 32px;
+      background: #fff;
+      border-bottom: 1px solid #e9eaf0;
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .logo-wrap {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      overflow: hidden
+    }
+
+    .logo-wrap svg {
+      width: 32px;
+      height: 32px;
+      display: block
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: -.2px
+    }
+
+    .brand-accent {
+      color: #4f46e5
+    }
+
+    .login-page {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 16px
+    }
+
+    .login-card {
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid #e9eaf0;
+      box-shadow: 0 4px 32px rgba(0, 0, 0, .08);
+      padding: 36px 38px;
+      width: 100%;
+      max-width: 430px
+    }
+
+    .login-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #111827;
+      text-align: center;
+      margin-bottom: 6px;
+      letter-spacing: -.3px
+    }
+
+    .login-sub {
+      font-size: 13px;
+      color: #9ca3af;
+      text-align: center;
+      margin-bottom: 24px
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      background: #f3f4f6;
+      border-radius: 10px;
+      padding: 3px;
+      margin-bottom: 22px;
+      gap: 2px
+    }
+
+    .tab {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      background: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #6b7280;
+      cursor: pointer;
+      transition: all .15s;
+      font-family: 'Inter', sans-serif
+    }
+
+    .tab.active {
+      background: #fff;
+      color: #111827;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .08)
+    }
+
+    /* Mode toggle (login / signup) */
+    .mode-toggle {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 20px
+    }
+
+    .mode-btn {
+      padding: 5px 16px;
+      border-radius: 99px;
+      border: 1.5px solid #e5e7eb;
+      background: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #6b7280;
+      cursor: pointer;
+      transition: all .15s;
+      font-family: 'Inter', sans-serif
+    }
+
+    .mode-btn.active {
+      background: #4f46e5;
+      border-color: #4f46e5;
+      color: #fff
+    }
+
+    /* Google */
+    .google-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1.5px solid #e5e7eb;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      cursor: pointer;
+      transition: all .15s;
+      margin-bottom: 16px;
+      font-family: 'Inter', sans-serif
+    }
+
+    .google-btn:hover {
+      border-color: #d1d5db;
+      background: #f9fafb;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .06)
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e9eaf0
+    }
+
+    .divider span {
+      font-size: 12px;
+      color: #9ca3af;
+      font-weight: 500
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 14px
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 5px
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 1.5px solid #e5e7eb;
+      font-size: 13.5px;
+      color: #111827;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+      font-family: 'Inter', sans-serif
+    }
+
+    .form-input:focus {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, .1)
+    }
+
+    .input-wrap {
+      position: relative
+    }
+
+    .input-wrap .form-input {
+      padding-right: 40px
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #9ca3af;
+      cursor: pointer;
+      font-size: 14px;
+      transition: color .15s
+    }
+
+    .eye-btn:hover {
+      color: #374151
+    }
+
+    .phone-row {
+      display: flex;
+      gap: 8px
+    }
+
+    .country-code {
+      width: 80px;
+      padding: 10px 8px;
+      border-radius: 9px;
+      border: 1.5px solid #e5e7eb;
+      font-size: 13px;
+      color: #111827;
+      outline: none;
+      background: #fff;
+      font-family: 'Inter', sans-serif
+    }
+
+    .country-code:focus {
+      border-color: #4f46e5
+    }
+
+    .forgot {
+      display: block;
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #4f46e5;
+      text-decoration: none;
+      margin-top: -6px;
+      margin-bottom: 16px
+    }
+
+    .forgot:hover {
+      text-decoration: underline
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      background: #4f46e5;
+      border: none;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, .25);
+      font-family: 'Inter', sans-serif
+    }
+
+    .btn-submit:hover {
+      background: #4338ca
+    }
+
+    .login-footer {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px
+    }
+
+    .login-footer a {
+      font-size: 13px;
+      color: #4f46e5;
+      font-weight: 500;
+      text-decoration: none
+    }
+
+    .login-footer a:hover {
+      text-decoration: underline
+    }
+
+    .login-footer p {
+      font-size: 13px;
+      color: #6b7280
+    }
+
+    .login-footer p a {
+      color: #4f46e5;
+      font-weight: 600
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #9ca3af;
+      text-decoration: none;
+      margin-bottom: 16px;
+      transition: color .15s
+    }
+
+    .back-link:hover {
+      color: #374151
+    }
+
+    .hidden {
+      display: none
+    }
+
+    .name-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .otp-note {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-top: 4px
+    }
+
+    /* MOBILE RESPONSIVE */
+    @media(max-width: 768px) {
+      .login-header {
+        padding: 14px 20px;
+      }
+
+      .logo-wrap {
+        width: 28px;
+        height: 28px;
+      }
+
+      .logo-wrap svg {
+        width: 28px;
+        height: 28px;
+      }
+
+      .brand-name {
+        font-size: 14px;
+      }
+
+      .login-page {
+        padding: 30px 16px;
+      }
+
+      .login-card {
+        padding: 28px 24px;
+        max-width: 100%;
+      }
+
+      .login-title {
+        font-size: 22px;
+      }
+
+      .login-sub {
+        font-size: 12px;
+      }
+
+      .tab {
+        font-size: 12px;
+        padding: 7px;
+      }
+
+      .mode-btn {
+        padding: 5px 14px;
+        font-size: 12px;
+      }
+
+      .google-btn {
+        font-size: 12px;
+        padding: 9px;
+      }
+
+      .form-label {
+        font-size: 12px;
+      }
+
+      .form-input {
+        font-size: 13px;
+        padding: 9px 12px;
+      }
+
+      .btn-submit {
+        padding: 10px;
+        font-size: 13px;
+      }
+
+      .name-row {
+        gap: 8px;
+      }
+
+      .phone-row {
+        gap: 6px;
+      }
+
+      .country-code {
+        width: 75px;
+        font-size: 12px;
+      }
+    }
+
+    @media(max-width: 480px) {
+      .login-header {
+        padding: 12px 16px;
+      }
+
+      .logo-wrap, .logo-wrap svg {
+        width: 26px;
+        height: 26px;
+      }
+
+      .brand-name {
+        font-size: 13px;
+      }
+
+      .login-page {
+        padding: 20px 12px;
+      }
+
+      .login-card {
+        padding: 24px 20px;
+      }
+
+      .login-title {
+        font-size: 20px;
+      }
+
+      .login-sub {
+        font-size: 11px;
+        margin-bottom: 20px;
+      }
+
+      .mode-toggle {
+        gap: 3px;
+        margin-bottom: 16px;
+      }
+
+      .mode-btn {
+        padding: 4px 12px;
+        font-size: 11px;
+      }
+
+      .tab {
+        font-size: 11px;
+        padding: 6px;
+      }
+
+      .google-btn {
+        font-size: 11px;
+        padding: 8px;
+        gap: 6px;
+      }
+
+      .divider {
+        margin-bottom: 14px;
+      }
+
+      .form-group {
+        margin-bottom: 12px;
+      }
+
+      .form-label {
+        font-size: 11px;
+      }
+
+      .form-input {
+        font-size: 12px;
+        padding: 8px 11px;
+      }
+
+      .btn-submit {
+        padding: 9px;
+        font-size: 12px;
+      }
+
+      .forgot {
+        font-size: 11px;
+      }
+
+      .login-footer {
+        margin-top: 16px;
+        gap: 6px;
+      }
+
+      .login-footer a, .login-footer p {
+        font-size: 12px;
+      }
+
+      .back-link {
+        font-size: 11px;
+        margin-bottom: 14px;
+      }
+
+      .name-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .country-code {
+        width: 70px;
+        font-size: 11px;
+      }
+
+      .otp-note {
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="login-header">
+    <div class="logo-wrap">
+      <img src="images.png" alt="COZMOH PIXEL" style="width:32px;height:32px;border-radius:50%;display:block;" />
+    </div>
+    <span class="brand-name">COZMOH <span class="brand-accent">PIXEL</span></span>
+  </header>
+
+  <div class="login-page">
+    <div class="login-card">
+      <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back</a>
+
+      <h1 class="login-title">Log in</h1>
+      <p class="login-sub">Sign in to your COZMOH PIXEL account</p>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label">User Name</label>
+          <input type="text" class="form-input" id="username" placeholder="Username" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-wrap">
+            <input type="password" class="form-input" id="pwd" placeholder="••••••••" required />
+            <button type="button" class="eye-btn" onclick="togglePwd()"><i class="fas fa-eye" id="eye-icon"></i></button>
+          </div>
+        </div>
+
+        <p id="error-message" style="color: #ef4444; font-size: 13px; text-align: center; margin-bottom: 12px; display: none;"></p>
+        <button type="submit" class="btn-submit" id="submit-btn">Log in</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function togglePwd() {
+      const pwd = document.getElementById('pwd');
+      const icon = document.getElementById('eye-icon');
+      pwd.type = pwd.type === 'password' ? 'text' : 'password';
+      icon.className = pwd.type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+    }
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const usernameInput = document.getElementById('username').value.trim();
+      const passwordInput = document.getElementById('pwd').value;
+      const errorMsg = document.getElementById('error-message');
+
+      if (usernameInput === 'Cozmoh' && passwordInput === 'Cozmoh123') {
+        errorMsg.style.display = 'none';
+        window.location.href = 'index.html';
+      } else {
+        errorMsg.textContent = 'Invalid User Name or Password';
+        errorMsg.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+
+</html>
